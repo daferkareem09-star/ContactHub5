@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContactHub - Smart Contact Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="side-rail">
+    <div class="rail-logo">CH</div>
+    <button class="rail-btn active" title="All contacts" aria-label="All contacts">▦</button>
+    <button class="rail-btn" id="focusSearch" title="Search" aria-label="Search">⌕</button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn add-rail" id="railAdd" title="Add contact" aria-label="Add contact">＋</button>
+  </aside>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">t
+        <div class="brand-icon">▣</div>
+        <div>
+          <h1>Contact<span>Hub</span></h1>
+          <p>Smart Contact Manager</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="primary-btn" id="openAdd"><span>＋</span> Add Contact</button>
+        <button class="icon-btn" title="Notifications" aria-label="Notifications">♧</button>
+        <button class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+        <div class="avatar">CH</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-icon blue">♟</div>
+          <div><p>TOTAL</p><strong id="totalCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">★</div>
+          <div><p>FAVORITES</p><strong id="favoriteCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon red">♥</div>
+          <div><p>EMERGENCY</p><strong id="emergencyCount">0</strong></div>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <section class="main-panel">
+          <div class="section-heading">
+            <div>
+              <h2>All Contacts</h2>
+              <p id="contactSubtitle">Manage and organize your 0 contacts</p>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Search by name, phone, or email..." autocomplete="off">
+            <button id="clearSearch" class="clear-search" aria-label="Clear search">×</button>
+          </div>
+          <div id="contactsGrid" class="contacts-grid"></div>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">▣</div>
+            <h3>No contacts found</h3>
+            <p>Click "Add Contact" to get started</p>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <section class="side-card favorites-card">
+            <div class="side-card-head">
+              <div class="mini-icon orange">★</div>
+              <div><h3>Favorites</h3><p>Quick access to starred contacts</p></div>
+            </div>
+            <div class="side-card-body" id="favoritesList"><p class="muted-empty">No favorites yet</p></div>
+          </section>
+          <section class="side-card emergency-card">
+            <div class="side-card-head">
+              <div class="mini-icon red">♥</div>
+              <div><h3>Emergency</h3><p>Important contacts for urgent calls</p></div>
+            </div>
+            <div class="side-card-body" id="emergencyList"><p class="muted-empty">No emergency contacts</p></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><h2 id="modalTitle">Add New Contact</h2><p>Save a person's details to your contacts</p></div>
+        <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <label class="full">Full Name <span>*</span>
+            <input id="name" name="name" type="text" placeholder="e.g. John Doe" maxlength="60" required>
+            <small class="error" id="nameError"></small>
+          </label>
+          <label>Phone Number <span>*</span>
+            <input id="phone" name="phone" type="tel" placeholder="e.g. +20 100 123 4567" required>
+            <small class="error" id="phoneError"></small>
+          </label>
+          <label>Email Address
+            <input id="email" name="email" type="email" placeholder="e.g. john@example.com">
+            <small class="error" id="emailError"></small>
+          </label>
+          <label class="full">Address
+            <input id="address" name="address" type="text" placeholder="e.g. Cairo, Egypt">
+          </label>
+        </div>
+        <div class="toggle-row">
+          <label class="check-label"><input id="favorite" type="checkbox"> <span class="toggle-star">★</span> Add to Favorites</label>
+          <label class="check-label emergency-check"><input id="emergency" type="checkbox"> <span>♥</span> Emergency Contact</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-btn" id="saveBtn">＋ Add Contact</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+</body>
+</html>
